@@ -1,0 +1,405 @@
+﻿<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>ZipScope · Project packer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f6fa;
+      color: #1e1c33;
+      margin: 0;
+      font:
+        15px/1.5 'Segoe UI',
+        system-ui,
+        sans-serif;
+    }
+    main,
+    nav {
+      width: min(1050px, 92%);
+      margin: auto;
+    }
+    nav,
+    header,
+    .row,
+    .line,
+    button,
+    .badge,
+    label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    nav,
+    header,
+    .line {
+      justify-content: space-between;
+    }
+    nav {
+      padding: 23px 0;
+      border-bottom: 1px solid #dedee8;
+    }
+    strong {
+      font-size: 22px;
+      letter-spacing: -1px;
+    }
+    svg {
+      vertical-align: middle;
+    }
+    small,
+    p,
+    footer {
+      color: #656579;
+    }
+    small {
+      font-size: 13px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(30px, 4vw, 46px);
+      letter-spacing: -0.05em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.5px;
+    }
+    header {
+      margin: 38px 0 28px;
+    }
+    button,
+    input {
+      font: inherit;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      background: #6146df;
+      color: white;
+      padding: 13px 20px;
+      font-weight: 600;
+      justify-content: center;
+      cursor: pointer;
+    }
+    button:hover {
+      filter: brightness(0.92);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    section,
+    aside,
+    dialog {
+      padding: 25px;
+      background: white;
+      border: 1px solid #e2e1ec;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px #23145405;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #5741c7;
+      background: #efecff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    #root {
+      overflow-wrap: anywhere;
+    }
+    #bar {
+      height: 24px;
+      border-radius: 7px;
+      display: flex;
+      overflow: hidden;
+      background: #eeeef6;
+      margin: 22px 0 10px;
+    }
+    #bar span {
+      border-right: 2px solid white;
+      min-width: 5px;
+    }
+    .item {
+      border-top: 1px solid #ededf4;
+      padding: 16px 0;
+    }
+    .item:last-child {
+      padding-bottom: 0;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      flex: none;
+    }
+    input[type='checkbox'] {
+      accent-color: #6146df;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex: none;
+    }
+    label {
+      cursor: pointer;
+    }
+    label small {
+      display: block;
+    }
+    label b {
+      font-weight: 600;
+    }
+    .link {
+      background: none;
+      color: #6146df;
+      padding: 4px;
+      font-size: 14px;
+    }
+    .link:hover {
+      text-decoration: underline;
+    }
+    aside {
+      background: #24213e;
+      color: white;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+    aside small,
+    aside p {
+      color: #ccc9e3;
+    }
+    aside .line {
+      margin: 10px 0;
+    }
+    #total {
+      font-size: 41px;
+      font-weight: 650;
+      letter-spacing: -2px;
+      margin-top: 15px;
+    }
+    #saving {
+      color: #a2f0ca;
+      font-size: 14px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #ffffff26;
+      margin: 22px 0;
+    }
+    #export {
+      width: 100%;
+      background: #b9afff;
+      color: #231b4e;
+      margin-top: 20px;
+    }
+    .note {
+      margin: 17px 0;
+      padding: 17px 20px;
+      background: #fff3e6;
+      border-radius: 14px;
+      color: #744217;
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      margin: 25px 0;
+    }
+    dialog {
+      width: min(640px, 96vw);
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #1c173d66;
+    }
+    #search {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+    #list {
+      height: 42vh;
+      overflow: auto;
+    }
+    #list label {
+      overflow-wrap: anywhere;
+      font: 13px monospace;
+      flex: 1;
+    }
+    #list .line {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+    #message {
+      color: #ffdb9c;
+      overflow-wrap: anywhere;
+      margin-top: 10px;
+    }
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        align-items: start;
+        flex-direction: column;
+      }
+      section,
+      aside {
+        padding: 18px;
+      }
+      .item small {
+        font-size: 12px;
+      }
+      .item label {
+        gap: 7px;
+      }
+      .item {
+        gap: 3px;
+      }
+      nav small {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <nav>
+    <strong
+      ><svg width="34" height="34" viewBox="0 0 34 34">
+        <rect width="34" height="34" rx="10" fill="#6146df" />
+        <path fill="none" stroke="white" stroke-width="3" d="M8 9h17L9 25h17M10 15h4m6 4h4" />
+      </svg>
+      ZipScope</strong
+    ><small>● &nbsp; Local only &nbsp; / &nbsp; No uploads</small>
+  </nav>
+  <main>
+    <header>
+      <div>
+        <h1>Check your project before you send it.</h1>
+        <p>Trim the ZIP and find imports that point to files you left out.</p>
+      </div>
+      <button id="choose">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z" /></svg
+        >Choose folder
+      </button>
+      <input hidden type="file" id="folder" webkitdirectory multiple />
+    </header>
+    <div
+      id="walkthrough"
+      style="padding: 16px 20px; background: #eae6ff; border-radius: 14px; margin-bottom: 20px"
+    >
+      <b>Try the sample</b> &nbsp; One script still needs a file in the excluded dist folder.
+      <button class="link" id="tryDemo" style="display: inline">Check local imports →</button>
+    </div>
+    <div class="grid">
+      <section>
+        <div class="line">
+          <h2 id="root"></h2>
+          <span class="badge" id="mode">Demo project</span>
+        </div>
+        <div id="bar"></div>
+        <div class="line"><small id="original"></small><small>Folder breakdown</small></div>
+        <div class="line" style="margin: 25px 0 10px">
+          <b>Include in ZIP</b><button class="link" id="reset">Reset selection</button>
+        </div>
+        <div id="categories"></div>
+      </section>
+      <div>
+        <aside>
+          <h2>ZIP preview</h2>
+          <div id="total"></div>
+          <div id="saving"></div>
+          <hr />
+          <div class="line"><small>Files included</small><b id="included"></b></div>
+          <div class="line"><small>Files excluded</small><b id="excluded"></b></div>
+          <div class="line"><small>Flagged files included</small><b id="flags"></b></div>
+          <button id="export">Choose folder to pack →</button>
+          <div id="message" role="status"></div>
+        </aside>
+        <div class="note">
+          <b>Check before sharing</b><br />Privacy rules inspect names and paths only. Secrets
+          inside files can slip through. Review your selection before sending.
+        </div>
+        <section>
+          <div class="line">
+            <h2>Recipient View</h2>
+            <button id="copy" class="link">Copy note</button>
+          </div>
+          <small>Draft based on file names. Stays outside the ZIP.</small>
+          <textarea
+            id="note"
+            readonly
+            style="
+              font:
+                14px/1.55 Segoe UI,
+                sans-serif;
+              width: 100%;
+              height: 160px;
+              background: #f7f6fc;
+              border: none;
+              border-radius: 10px;
+              padding: 12px;
+              margin-top: 12px;
+            "
+          ></textarea>
+          <button class="link" id="audit">Check local imports →</button
+          ><small id="findings" role="status" style="display: block; overflow-wrap: anywhere"
+            >Reads selected JS and TS files locally to spot missing relative imports.</small
+          >
+        </section>
+        <button id="demo" class="link">Reload demo</button>
+      </div>
+    </div>
+    <footer>
+      Original files stay untouched. ZIP entries are uncompressed. Limit of 512 MiB and 65,000
+      selected files.
+    </footer>
+  </main>
+  <dialog id="review">
+    <div class="line">
+      <h2 id="title"></h2>
+      <button id="done">Done</button>
+    </div>
+    <input
+      type="search"
+      id="search"
+      placeholder="Filter by file path"
+      aria-label="Filter by file path"
+    />
+    <div id="list"></div>
+    <div class="line">
+      <button id="prev" class="link">← Previous</button><small id="count"></small
+      ><button id="next" class="link">Next →</button>
+    </div>
+  </dialog>
+  <script>
+    /*CORE*/
+    /*UI*/
+  </script>
+</html>
