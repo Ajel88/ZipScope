@@ -83,7 +83,8 @@ function handoff(chosen, flags) {
   if (flags) lines.push('Warning — ' + flags + ' flagged files included. Review before sharing.')
   $('note').value = lines.join('\n')
 }
-let revision = 0
+let revision = 0,
+  feedback
 function render() {
   revision++
   $('audit').disabled = busy
@@ -105,7 +106,15 @@ function render() {
   }
   $('browse').disabled = busy
   $('original').textContent = size(total) + ' · ' + fmt(files.length) + ' files'
-  $('total').textContent = size(bytes)
+
+  if ($('total').textContent !== size(bytes)) {
+    $('total').classList.remove('changed')
+    void $('total').offsetWidth
+    $('total').classList.add('changed')
+    $('total').textContent = size(bytes)
+  }
+  if (!busy) resetButton()
+
   $('saving').textContent =
     (total ? +(100 - (100 * bytes) / total).toFixed(1) : 0) + '% smaller by file content'
   $('included').textContent = fmt(chosen.length)
@@ -220,6 +229,14 @@ $('copy').onclick = async () => {
   }
   setTimeout(() => ($('copy').textContent = 'Copy note'), 1800)
 }
+
+function resetButton() {
+  clearTimeout(feedback)
+  const btn = $('export')
+  btn.dataset.state = 'idle'
+  btn.style.removeProperty('--progress')
+  btn.textContent = sample ? 'Download demo ZIP ↓' : 'Download ZIP ↓'
+}
 $('export').onclick = async () => {
   const chosen = files.filter((f) => f.on)
   if (
@@ -227,6 +244,12 @@ $('export').onclick = async () => {
     !confirm('Flagged files are selected. Include them in the ZIP?')
   )
     return
+
+  resetButton()
+  const button = $('export')
+  let prepared = false
+  button.dataset.state = 'working'
+  button.textContent = 'Packing…'
   busy = true
   const lock = () => {
     for (const id of ['choose', 'demo', 'reset']) $(id).disabled = busy
@@ -236,12 +259,19 @@ $('export').onclick = async () => {
   try {
     $('message').textContent = 'Preparing ZIP…'
     const blob = await archive(chosen, (n) => {
+      const percent = Math.floor((n / chosen.length) * 100)
+      if (button.dataset.percent !== String(percent) || n === 1) {
+        button.dataset.percent = percent
+        button.style.setProperty('--progress', n / chosen.length)
+        button.textContent = 'Packing ' + percent + '%'
+      }
       if (n % 50 === 0) $('message').textContent = 'Packed ' + n + ' of ' + chosen.length
     })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)
     link.download = $('root').textContent + '-share.zip'
     link.click()
+    prepared = true
     setTimeout(() => URL.revokeObjectURL(link.href), 60000)
     $('message').textContent = 'ZIP prepared · ' + size(blob.size)
   } catch (e) {
@@ -249,6 +279,11 @@ $('export').onclick = async () => {
   } finally {
     busy = false
     lock()
+    if (prepared) {
+      button.dataset.state = 'done'
+      button.textContent = '✓ ZIP ready'
+      feedback = setTimeout(resetButton, 1900)
+    }
   }
 }
 function preset(f, mode) {

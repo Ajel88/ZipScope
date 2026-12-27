@@ -435,6 +435,128 @@
         font-size: 14px;
       }
     }
+    #export {
+      isolation: isolate;
+      position: relative;
+      overflow: hidden;
+    }
+    #export::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: #95e8bb;
+      transform-origin: left;
+      transform: scaleX(var(--progress, 0));
+      transition: transform 0.15s ease-out;
+    }
+    #export[data-state='working'] {
+      opacity: 1;
+    }
+    #export[data-state='done'] {
+      background: #95e8bb;
+    }
+    #ring {
+      font-variant-numeric: tabular-nums;
+    }
+    #total {
+      max-width: calc(100% - 85px);
+      overflow-wrap: anywhere;
+    }
+    #total.changed {
+      animation: rise 0.24s ease-out;
+    }
+    @keyframes rise {
+      from {
+        transform: translateY(5px);
+        opacity: 0.5;
+      }
+    }
+    .grid > * {
+      min-width: 0;
+    }
+    .item label {
+      min-width: 0;
+    }
+    .item button {
+      flex: none;
+    }
+    #note {
+      max-width: 100%;
+    }
+    @media (max-width: 420px) {
+      #total {
+        font-size: 26px;
+      }
+      .item label small {
+        display: none;
+      }
+      header .parcel {
+        width: 37%;
+        height: 55%;
+      }
+      .line {
+        flex-wrap: wrap;
+      }
+      .item {
+        flex-wrap: nowrap;
+      }
+      #presets button {
+        font-size: 12px;
+        padding: 8px;
+      }
+    }
+
+    button {
+      transition:
+        transform 0.32s cubic-bezier(0.16, 1.7, 0.34, 1),
+        background-color 0.2s,
+        color 0.2s,
+        box-shadow 0.2s;
+    }
+    button:active:not(:disabled) {
+      transform: scale(0.953);
+      transition: transform 0.08s;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #3985eb;
+      outline-offset: 3px;
+    }
+    button {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    input[type='number'],
+    time,
+    output {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (hover: hover) {
+      button:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+      button:active:not(:disabled) {
+        transform: scale(0.96);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+      button:hover:not(:disabled),
+      button:active:not(:disabled) {
+        transform: none;
+      }
+    }
   </style>
   <nav>
     <strong
