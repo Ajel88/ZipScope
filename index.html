@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>ZipScope · Project packer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f6fa;
+      color: #1e1c33;
+      margin: 0;
+      font:
+        15px/1.5 'Segoe UI',
+        system-ui,
+        sans-serif;
+    }
+    main,
+    nav {
+      width: min(1050px, 92%);
+      margin: auto;
+    }
+    nav,
+    header,
+    .row,
+    .line,
+    button,
+    .badge,
+    label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    nav,
+    header,
+    .line {
+      justify-content: space-between;
+    }
+    nav {
+      padding: 23px 0;
+      border-bottom: 1px solid #dedee8;
+    }
+    strong {
+      font-size: 22px;
+      letter-spacing: -1px;
+    }
+    svg {
+      vertical-align: middle;
+    }
+    small,
+    p,
+    footer {
+      color: #656579;
+    }
+    small {
+      font-size: 13px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(30px, 4vw, 46px);
+      letter-spacing: -0.05em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.5px;
+    }
+    header {
+      margin: 38px 0 28px;
+    }
+    button,
+    input {
+      font: inherit;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      background: #6146df;
+      color: white;
+      padding: 13px 20px;
+      font-weight: 600;
+      justify-content: center;
+      cursor: pointer;
+    }
+    button:hover {
+      filter: brightness(0.92);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    section,
+    aside,
+    dialog {
+      padding: 25px;
+      background: white;
+      border: 1px solid #e2e1ec;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px #23145405;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #5741c7;
+      background: #efecff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    #root {
+      overflow-wrap: anywhere;
+    }
+    #bar {
+      height: 24px;
+      border-radius: 7px;
+      display: flex;
+      overflow: hidden;
+      background: #eeeef6;
+      margin: 22px 0 10px;
+    }
+    #bar span {
+      border-right: 2px solid white;
+      min-width: 5px;
+    }
+    .item {
+      border-top: 1px solid #ededf4;
+      padding: 16px 0;
+    }
+    .item:last-child {
+      padding-bottom: 0;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      flex: none;
+    }
+    input[type='checkbox'] {
+      accent-color: #6146df;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex: none;
+    }
+    label {
+      cursor: pointer;
+    }
+    label small {
+      display: block;
+    }
+    label b {
+      font-weight: 600;
+    }
+    .link {
+      background: none;
+      color: #6146df;
+      padding: 4px;
+      font-size: 14px;
+    }
+    .link:hover {
+      text-decoration: underline;
+    }
+    aside {
+      background: #24213e;
+      color: white;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+    aside small,
+    aside p {
+      color: #ccc9e3;
+    }
+    aside .line {
+      margin: 10px 0;
+    }
+    #total {
+      font-size: 41px;
+      font-weight: 650;
+      letter-spacing: -2px;
+      margin-top: 15px;
+    }
+    #saving {
+      color: #a2f0ca;
+      font-size: 14px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #ffffff26;
+      margin: 22px 0;
+    }
+    #export {
+      width: 100%;
+      background: #b9afff;
+      color: #231b4e;
+      margin-top: 20px;
+    }
+    .note {
+      margin: 17px 0;
+      padding: 17px 20px;
+      background: #fff3e6;
+      border-radius: 14px;
+      color: #744217;
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      margin: 25px 0;
+    }
+    dialog {
+      width: min(640px, 96vw);
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #1c173d66;
+    }
+    #search {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+    #list {
+      height: 42vh;
+      overflow: auto;
+    }
+    #list label {
+      overflow-wrap: anywhere;
+      font: 13px monospace;
+      flex: 1;
+    }
+    #list .line {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+    #message {
+      color: #ffdb9c;
+      overflow-wrap: anywhere;
+      margin-top: 10px;
+    }
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        align-items: start;
+        flex-direction: column;
+      }
+      section,
+      aside {
+        padding: 18px;
+      }
+      .item small {
+        font-size: 12px;
+      }
+      .item label {
+        gap: 7px;
+      }
+      .item {
+        gap: 3px;
+      }
+      nav small {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <nav>
+    <strong
+      ><svg width="34" height="34" viewBox="0 0 34 34">
+        <rect width="34" height="34" rx="10" fill="#6146df" />
+        <path fill="none" stroke="white" stroke-width="3" d="M8 9h17L9 25h17M10 15h4m6 4h4" />
+      </svg>
+      ZipScope</strong
+    ><small>● &nbsp; Local only &nbsp; / &nbsp; No uploads</small>
+  </nav>
+  <main>
+    <header>
+      <div>
+        <h1>Check your project before you send it.</h1>
+        <p>Trim the ZIP and find imports that point to files you left out.</p>
+      </div>
+      <button id="choose">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z" /></svg
+        >Choose folder
+      </button>
+      <input hidden type="file" id="folder" webkitdirectory multiple />
+    </header>
+    <div
+      id="walkthrough"
+      style="padding: 16px 20px; background: #eae6ff; border-radius: 14px; margin-bottom: 20px"
+    >
+      <b>Try the sample</b> &nbsp; One script still needs a file in the excluded dist folder.
+      <button class="link" id="tryDemo" style="display: inline">Check local imports →</button>
+    </div>
+    <div class="grid">
+      <section>
+        <div class="line">
+          <h2 id="root"></h2>
+          <span class="badge" id="mode">Demo project</span>
+        </div>
+        <div id="bar"></div>
+        <div class="line"><small id="original"></small><small>Folder breakdown</small></div>
+        <div class="line" style="margin: 25px 0 10px">
+          <b>Include in ZIP</b><button class="link" id="reset">Reset selection</button>
+        </div>
+        <div id="categories"></div>
+      </section>
+      <div>
+        <aside>
+          <h2>ZIP preview</h2>
+          <div id="total"></div>
+          <div id="saving"></div>
+          <hr />
+          <div class="line"><small>Files included</small><b id="included"></b></div>
+          <div class="line"><small>Files excluded</small><b id="excluded"></b></div>
+          <div class="line"><small>Flagged files included</small><b id="flags"></b></div>
+          <button id="export">Choose folder to pack →</button>
+          <div id="message" role="status"></div>
+        </aside>
+        <div class="note">
+          <b>Check before sharing</b><br />Privacy rules inspect names and paths only. Secrets
+          inside files can slip through. Review your selection before sending.
+        </div>
+        <section>
+          <div class="line">
+            <h2>Recipient View</h2>
+            <button id="copy" class="link">Copy note</button>
+          </div>
+          <small>Draft based on file names. Stays outside the ZIP.</small>
+          <textarea
+            id="note"
+            readonly
+            style="
+              font:
+                14px/1.55 Segoe UI,
+                sans-serif;
+              width: 100%;
+              height: 160px;
+              background: #f7f6fc;
+              border: none;
+              border-radius: 10px;
+              padding: 12px;
+              margin-top: 12px;
+            "
+          ></textarea>
+          <button class="link" id="audit">Check local imports →</button
+          ><small id="findings" role="status" style="display: block; overflow-wrap: anywhere"
+            >Reads selected JS and TS files locally to spot missing relative imports.</small
+          >
+        </section>
+        <button id="demo" class="link">Reload demo</button>
+      </div>
+    </div>
+    <footer>
+      Original files stay untouched. ZIP entries are uncompressed. Limit of 512 MiB and 65,000
+      selected files.
+    </footer>
+  </main>
+  <dialog id="review">
+    <div class="line">
+      <h2 id="title"></h2>
+      <button id="done">Done</button>
+    </div>
+    <input
+      type="search"
+      id="search"
+      placeholder="Filter by file path"
+      aria-label="Filter by file path"
+    />
+    <div id="list"></div>
+    <div class="line">
+      <button id="prev" class="link">← Previous</button><small id="count"></small
+      ><button id="next" class="link">Next →</button>
+    </div>
+  </dialog>
+  <script>
+    const groups = [
+  ['Project files', 'Source, assets and unmatched files', '#6752de'],
+  ['Dependencies', 'Installed packages and environments', '#b7acf8'],
+  ['Build output', 'Generated bundles and binaries', '#f3ad54'],
+  ['Local data', 'Git history, caches and logs', '#65b5a8'],
+  ['Review first', 'Possible credentials or private data', '#ee6b59'],
+]
+function classify(path) {
+  const parts = path.toLowerCase().split('/'),
+    name = parts.pop()
+  const has = (list) => parts.some((p) => list.split(' ').includes(p))
+  if (
+    has('.ssh .aws .gnupg .azure .kube secrets') ||
+    /^(\.env($|\.)|\.npmrc$|\.netrc$|\.pypirc$|\.git-credentials$|id_(rsa|dsa|ecdsa|ed25519)|credentials|service[-_]?account|secrets?\.|terraform\.tfstate)/.test(
+      name,
+    ) ||
+    /\.(key|pem|p12|pfx|jks|kdbx|sqlite3?|db|sql|ovpn)$/.test(name)
+  )
+    return 4
+  if (
+    has('.git .hg .svn .idea .vscode .cache __pycache__ .pytest_cache .turbo coverage') ||
+    /^(\.ds_store|thumbs\.db|desktop\.ini|.*\.(log|tmp|pyc))$/.test(name)
+  )
+    return 3
+  if (has('node_modules .venv venv vendor bower_components')) return 1
+  if (has('dist build target .next .nuxt out .gradle .parcel-cache')) return 2
+  return 0
+}
+const crcTable = Uint32Array.from({ length: 256 }, (_, i) => {
+  for (let j = 0; j < 8; j++) i = (i >>> 1) ^ (i & 1 ? 0xedb88320 : 0)
+  return i
+})
+// ZIP32 with stored entries, UTF-8 paths and local timestamps.
+async function archive(files, progress = () => {}) {
+  if (
+    !files.length ||
+    files.length > 65000 ||
+    files.reduce((n, f) => n + f.file.size, 0) > 512 * 1024 ** 2
+  )
+    throw Error('Select 1–65,000 files totaling at most 512 MiB.')
+  const names = new Set(),
+    body = [],
+    directory = []
+  let offset = 0,
+    length = 0
+  for (const { path, file } of files) {
+    const key = path.normalize().toLowerCase(),
+      name = new TextEncoder().encode(path)
+    if (
+      names.has(key) ||
+      name.length > 65535 ||
+      path
+        .split('/')
+        .some(
+          (s) => !s || /[. ]$|[<>:"\\|?*\x00-\x1f]|^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(s),
+        )
+    )
+      throw Error('Duplicate or unsupported ZIP path: ' + path)
+    names.add(key)
+    const data = new Uint8Array(await file.arrayBuffer())
+    if (data.length !== file.size) throw Error('File changed. Choose the folder again.')
+    let crc = 0xffffffff
+    for (let i = 0; i < data.length; i++) crc = (crc >>> 8) ^ crcTable[(crc ^ data[i]) & 255]
+    const d = new Date(file.lastModified || Date.now())
+    const h = new DataView(new ArrayBuffer(30))
+    h.setUint32(0, 0x04034b50, true)
+    h.setUint16(4, 20, true)
+    h.setUint16(6, 0x800, true)
+    h.setUint16(10, (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), true)
+    h.setUint16(
+      12,
+      ((Math.max(1980, Math.min(2107, d.getFullYear())) - 1980) << 9) |
+        ((d.getMonth() + 1) << 5) |
+        d.getDate(),
+      true,
+    )
+    h.setUint32(14, ~crc, true)
+    h.setUint32(18, data.length, true)
+    h.setUint32(22, data.length, true)
+    h.setUint16(26, name.length, true)
+    const entry = new DataView(new ArrayBuffer(46))
+    entry.setUint32(0, 0x02014b50, true)
+    entry.setUint16(4, 20, true)
+    new Uint8Array(entry.buffer, 6, 26).set(new Uint8Array(h.buffer, 4, 26))
+    entry.setUint32(42, offset, true)
+    body.push(h, name, new Blob([data]))
+    directory.push(entry, name)
+    offset += 30 + name.length + data.length
+    length += 46 + name.length
+    if (offset + length + 22 >= 2 ** 32) throw Error('Too many long file names.')
+    progress(names.size)
+  }
+  const end = new DataView(new ArrayBuffer(22))
+  end.setUint32(0, 0x06054b50, true)
+  end.setUint16(8, files.length, true)
+  end.setUint16(10, files.length, true)
+  end.setUint32(12, length, true)
+  end.setUint32(16, offset, true)
+  return new Blob([...body, ...directory, end], { type: 'application/zip' })
+}
+if (typeof module !== 'undefined') module.exports = { classify, archive }
+
+async function inspectImports(files) {
+  const selected = new Set(files.filter((f) => f.on).map((f) => f.path))
+  const all = new Set(files.map((f) => f.path))
+  const issues = [],
+    restore = new Set()
+  let scanned = 0,
+    skipped = 0,
+    bytes = 0
+  for (const { path, file, on } of files) {
+    if (!on || !/\.[cm]?[jt]sx?$/i.test(path)) continue
+    if (file.size > 1024 ** 2 || bytes + file.size > 20 * 1024 ** 2 || scanned >= 2000) {
+      skipped++
+      continue
+    }
+    bytes += file.size
+    scanned++
+    const source = await file.text()
+    const pattern =
+      /\b(?:from\s*|import\s*(?:\(\s*)?|require\s*\(\s*)["'](\.{1,2}\/[^"'\r\n]{1,500})["']/g
+    for (const [, ref] of source.matchAll(pattern)) {
+      const parts = path.split('/').slice(0, -1)
+      for (const p of ref.split(/[?#]/)[0].split('/')) {
+        if (p === '..' && parts.length && parts.at(-1) !== '..') parts.pop()
+        else if (p && p !== '.') parts.push(p)
+      }
+      const base = parts.join('/')
+      const candidates = [base]
+      for (const ext of ['js', 'jsx', 'ts', 'tsx', 'mjs', 'cjs', 'json'])
+        candidates.push(base + '.' + ext, base + '/index.' + ext)
+      if (!candidates.some((p) => selected.has(p))) {
+        const omitted = candidates.find((p) => all.has(p))
+        if (omitted && classify(omitted) === 2) restore.add(omitted)
+        issues.push(path + ' → ' + (omitted ? 'excluded ' + omitted : 'unresolved ' + ref))
+        if (issues.length >= 50)
+          return { restore: [...restore], issues, scanned, skipped, limited: true }
+      }
+    }
+  }
+  return { restore: [...restore], issues, scanned, skipped }
+}
+if (typeof module !== 'undefined') module.exports.inspectImports = inspectImports
+
+    const $ = (id) => document.getElementById(id)
+let files = [],
+  sample = true,
+  active,
+  page,
+  filtered = [],
+  busy = false
+const fmt = (n) => n.toLocaleString('en-US')
+function size(n) {
+  const i = Math.min(4, Math.max(0, Math.floor(Math.log2(n || 1) / 10)))
+  return +(n / 1024 ** i).toFixed(2) + ' ' + ['B', 'KiB', 'MiB', 'GiB', 'TiB'][i]
+}
+const sum = (a) => a.reduce((s, f) => s + f.size, 0)
+function loadFiles(list, isDemo) {
+  if (!list.length) return alert('The folder has no visible files.')
+  sample = isDemo
+  $('walkthrough').hidden = !sample
+  files = list
+    .map((file) => {
+      const full = file.webkitRelativePath || file.name,
+        path = full.slice(full.indexOf('/') + 1),
+        group = classify(path)
+      return { file, path, group, size: file.size, on: group === 0 }
+    })
+    .sort((a, b) => b.size - a.size)
+  $('root').textContent = (list[0].webkitRelativePath || list[0].name).split('/')[0]
+  $('mode').textContent = sample ? 'Demo project' : 'Local folder'
+  $('export').textContent = sample ? 'Download demo ZIP ↓' : 'Download ZIP ↓'
+  $('message').textContent = ''
+  render()
+}
+function demo() {
+  const fixture = {
+    'README.md': '# Orbit\nSample project for ZipScope.',
+    'src/index.js': 'import "../dist/theme.js"; console.log("Orbit")',
+    'dist/theme.js': 'console.log("theme loaded")',
+    'package.json': '{"name":"orbit","private":true}',
+    'assets/sample.bin': 1200000,
+    'node_modules/example/sample.bin': 7200000,
+    'dist/bundle.bin': 2900000,
+    '.git/sample.bin': 1700000,
+    '.env': 'API_KEY=example-only',
+    'private.pem': 'Demo placeholder',
+  }
+  loadFiles(
+    Object.entries(fixture).map(
+      ([p, v]) => new File([typeof v === 'number' ? new Uint8Array(v) : v], 'orbit-demo/' + p),
+    ),
+    true,
+  )
+}
+function handoff(chosen, flags) {
+  const paths = new Set(chosen.map((f) => f.path.toLowerCase()))
+  const lines = ['Included ' + fmt(chosen.length) + ' files (' + size(sum(chosen)) + ').']
+  const has = (re) => [...paths].some((p) => re.test(p))
+  if (!has(/^readme(\.|$)/)) lines.push('No top-level README. Add setup instructions.')
+  if (paths.has('package.json')) {
+    const locks = [
+      'package-lock.json',
+      'pnpm-lock.yaml',
+      'yarn.lock',
+      'bun.lock',
+      'bun.lockb',
+    ].filter((n) => paths.has(n))
+    lines.push(
+      locks.length
+        ? 'Node project with ' + locks.join(', ') + '.'
+        : 'Node project without a recognized root lockfile. Dependency versions may vary.',
+    )
+  } else if (has(/\.[jt]sx?$/))
+    lines.push('JS or TS files without a root package.json. Check whether one is needed.')
+  if (paths.has('cargo.toml')) lines.push('Rust project. The recipient may need Cargo.')
+  if (has(/^(requirements.*\.txt|pyproject\.toml)$/))
+    lines.push('Python dependency instructions are included in the project metadata.')
+  if (files.some((f) => !f.on && /^\.env($|\.(local|development|production))$/i.test(f.path)))
+    lines.push(
+      paths.has('.env.example')
+        ? 'Local environment omitted. Review .env.example for required settings.'
+        : 'Local environment omitted. Explain required settings separately.',
+    )
+  if (files.some((f) => !f.on && f.group === 1))
+    lines.push('Some dependencies were omitted. Install them from trusted sources.')
+  if (flags) lines.push('Warning — ' + flags + ' flagged files included. Review before sharing.')
+  $('note').value = lines.join('\n')
+}
+let revision = 0
+function render() {
+  revision++
+  $('audit').disabled = busy
+  $('findings').textContent =
+    'Reads selected JS and TS files locally to spot missing relative imports.'
+  const total = sum(files),
+    chosen = files.filter((f) => f.on),
+    bytes = sum(chosen),
+    flags = chosen.filter((f) => f.group === 4).length
+  $('original').textContent = size(total) + ' · ' + fmt(files.length) + ' files'
+  $('total').textContent = size(bytes)
+  $('saving').textContent =
+    (total ? +(100 - (100 * bytes) / total).toFixed(1) : 0) + '% smaller by file content'
+  $('included').textContent = fmt(chosen.length)
+  $('excluded').textContent = fmt(files.length - chosen.length)
+  $('flags').textContent = flags
+  $('export').disabled = busy || !chosen.length
+  $('bar').replaceChildren()
+  $('categories').replaceChildren()
+  groups.forEach(([title, hint, color], i) => {
+    const a = files.filter((f) => f.group === i),
+      n = a.filter((f) => f.on).length,
+      b = sum(a)
+    if (b) {
+      const segment = document.createElement('span')
+      segment.style.background = color
+      segment.style.width = (b / total) * 100 + '%'
+      segment.title = title + ' · ' + size(b)
+      $('bar').append(segment)
+    }
+    const row = document.createElement('div')
+    row.className = 'line item'
+    row.innerHTML =
+      '<label><input type="checkbox"><span class="dot" style="background:' +
+      color +
+      '"></span><span><b>' +
+      title +
+      '</b><small>' +
+      hint +
+      '</small></span></label><button class="link">' +
+      size(b) +
+      ' ›</button>'
+    const box = row.querySelector('input'),
+      btn = row.querySelector('button')
+    box.checked = n > 0 && n === a.length
+    box.indeterminate = n > 0 && n < a.length
+    box.disabled = !a.length || busy
+    box.onchange = () => {
+      a.forEach((f) => (f.on = box.checked))
+      render()
+    }
+    btn.disabled = !a.length || busy
+    btn.setAttribute('aria-label', 'Review ' + title + ' · ' + size(b))
+    btn.onclick = () => {
+      active = a
+      $('title').textContent = title
+      $('search').value = ''
+      filter()
+      $('review').showModal()
+    }
+    $('categories').append(row)
+  })
+  handoff(chosen, flags)
+}
+function filter() {
+  page = 0
+  filtered = active.filter((f) => f.path.toLowerCase().includes($('search').value.toLowerCase()))
+  draw()
+}
+function draw() {
+  $('list').replaceChildren()
+  $('list').scrollTop = 0
+  const start = page * 100
+  filtered.slice(start, start + 100).forEach((f) => {
+    const row = document.createElement('div')
+    row.className = 'line'
+    row.innerHTML = '<label><input type="checkbox"></label><small>' + size(f.size) + '</small>'
+    row.firstChild.append(f.path)
+    const box = row.querySelector('input')
+    box.checked = f.on
+    box.onchange = () => {
+      f.on = box.checked
+      render()
+    }
+    $('list').append(row)
+  })
+  $('prev').disabled = !page
+  $('next').disabled = start + 100 >= filtered.length
+  $('count').textContent = filtered.length
+    ? start + 1 + '–' + Math.min(start + 100, filtered.length) + ' of ' + fmt(filtered.length)
+    : 'No matches'
+}
+$('prev').onclick = () => {
+  page--
+  draw()
+}
+$('next').onclick = () => {
+  page++
+  draw()
+}
+$('done').onclick = () => $('review').close()
+$('search').oninput = filter
+$('reset').onclick = () => {
+  files.forEach((f) => (f.on = f.group === 0))
+  render()
+}
+$('choose').onclick = () => $('folder').click()
+$('folder').onchange = (e) => {
+  loadFiles(Array.from(e.target.files), false)
+  e.target.value = ''
+}
+$('demo').onclick = demo
+$('copy').onclick = async () => {
+  $('note').select()
+  try {
+    await navigator.clipboard.writeText($('note').value)
+    $('copy').textContent = 'Copied'
+  } catch {
+    $('copy').textContent = 'Press Ctrl+C'
+  }
+  setTimeout(() => ($('copy').textContent = 'Copy note'), 1800)
+}
+$('export').onclick = async () => {
+  const chosen = files.filter((f) => f.on)
+  if (
+    chosen.some((f) => f.group === 4) &&
+    !confirm('Flagged files are selected. Include them in the ZIP?')
+  )
+    return
+  busy = true
+  const lock = () => {
+    for (const id of ['choose', 'demo', 'reset']) $(id).disabled = busy
+    render()
+  }
+  lock()
+  try {
+    $('message').textContent = 'Preparing ZIP…'
+    const blob = await archive(chosen, (n) => {
+      if (n % 50 === 0) $('message').textContent = 'Packed ' + n + ' of ' + chosen.length
+    })
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(blob)
+    link.download = $('root').textContent + '-share.zip'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+    $('message').textContent = 'ZIP prepared · ' + size(blob.size)
+  } catch (e) {
+    $('message').textContent = e.message
+  } finally {
+    busy = false
+    lock()
+  }
+}
+demo()
+$('audit').onclick = async () => {
+  const id = revision
+  if (sample) $('walkthrough').hidden = true
+  $('audit').disabled = true
+  $('findings').textContent = 'Checking…'
+  try {
+    const { restore, scanned, skipped, issues, limited } = await inspectImports(files)
+    if (id !== revision) return
+    $('findings').style.whiteSpace = 'pre-line'
+    $('findings').textContent =
+      'Checked ' +
+      scanned +
+      ' files · ' +
+      skipped +
+      ' skipped · ' +
+      issues.length +
+      ' possible issues' +
+      (limited ? ' (stopped at 50)' : '') +
+      '\n' +
+      issues.join('\n')
+    if (
+      sample &&
+      !issues.length &&
+      scanned &&
+      files.some((f) => f.path === 'dist/theme.js' && f.on) &&
+      files.some((f) => f.path === 'dist/bundle.bin' && !f.on)
+    )
+      $('findings').textContent = 'The theme script is included. The 2.9 MB bundle stays out.'
+    if (restore.length) {
+      const fix = document.createElement('button')
+      fix.className = 'link'
+      fix.textContent = 'Include referenced build files (' + restore.length + ') and recheck'
+      fix.onclick = () => {
+        if (!confirm('Include these files?\n' + restore.join('\n'))) return
+        for (const f of files) if (restore.includes(f.path)) f.on = true
+        render()
+        $('audit').click()
+      }
+      $('findings').append(fix)
+    }
+  } catch (e) {
+    if (id === revision) $('findings').textContent = e.message
+  } finally {
+    if (id === revision) $('audit').disabled = false
+  }
+}
+
+$('tryDemo').onclick = () => {
+  $('audit').click()
+  $('findings').scrollIntoView({ block: 'center' })
+}
+
+  </script>
+</html>
