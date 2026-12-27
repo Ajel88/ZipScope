@@ -1,4 +1,4 @@
-﻿const $ = (id) => document.getElementById(id)
+const $ = (id) => document.getElementById(id)
 let files = [],
   sample = true,
   active,
@@ -93,6 +93,17 @@ function render() {
     chosen = files.filter((f) => f.on),
     bytes = sum(chosen),
     flags = chosen.filter((f) => f.group === 4).length
+  const pct = total ? (bytes / total) * 100 : 0
+  $('ratio').textContent = (pct > 0 && pct < 1 ? '<1' : Math.round(pct)) + '%'
+  $('ring').style.background = 'conic-gradient(#dafa86 ' + pct + '%,#544d7b 0)'
+  for (const button of document.querySelectorAll('[data-pack]')) {
+    button.disabled = busy
+    button.setAttribute(
+      'aria-pressed',
+      files.every((f) => f.on === preset(f, button.dataset.pack)),
+    )
+  }
+  $('browse').disabled = busy
   $('original').textContent = size(total) + ' · ' + fmt(files.length) + ' files'
   $('total').textContent = size(bytes)
   $('saving').textContent =
@@ -108,7 +119,10 @@ function render() {
       n = a.filter((f) => f.on).length,
       b = sum(a)
     if (b) {
-      const segment = document.createElement('span')
+      const segment = document.createElement('button')
+      segment.disabled = busy
+      segment.onclick = () => btn.click()
+      segment.setAttribute('aria-label', 'Inspect ' + title)
       segment.style.background = color
       segment.style.width = (b / total) * 100 + '%'
       segment.title = title + ' · ' + size(b)
@@ -236,6 +250,21 @@ $('export').onclick = async () => {
     busy = false
     lock()
   }
+}
+function preset(f, mode) {
+  return f.group === 0 || (mode === 'build' && f.group === 2) || (mode === 'all' && f.group !== 4)
+}
+for (const button of document.querySelectorAll('[data-pack]'))
+  button.onclick = () => {
+    files.forEach((f) => (f.on = preset(f, button.dataset.pack)))
+    render()
+  }
+$('browse').onclick = () => {
+  active = files
+  $('title').textContent = 'All files'
+  $('search').value = ''
+  filter()
+  $('review').showModal()
 }
 demo()
 $('audit').onclick = async () => {

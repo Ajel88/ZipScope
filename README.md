@@ -6,6 +6,8 @@ Say you leave `dist/` out of a ZIP to save space. One of your source files still
 
 [Download ZipScope.html](https://github.com/Ajel88/ZipScope/raw/refs/heads/main/ZipScope.html) and open it in Chrome or Edge. Everything runs in that one file.
 
+[Try ZipScope in your browser](https://ajel88.github.io/ZipScope/). The size ring shows the share of bytes selected. Use Find a file to review individual entries across categories. All unflagged includes dependencies and local history, so review carefully before sharing.
+
 ## Try it with the sample project
 
 The demo has a 2.9 MB bundle and a tiny theme script in the same folder. Click **Check local imports**, then **Include referenced build files**. Open **Build output** by clicking its size to see which file made the cut.
