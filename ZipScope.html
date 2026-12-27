@@ -637,7 +637,8 @@
         <div id="presets">
           <button data-pack="source">Source only</button
           ><button data-pack="build">Source + build</button
-          ><button data-pack="all">All unflagged</button><button id="browse">Find a file</button>
+          ><button data-pack="all">All unflagged</button
+          ><button id="selected">Review selected</button><button id="browse">Find a file</button>
         </div>
         <div id="categories"></div>
       </section>
@@ -962,6 +963,7 @@ function render() {
       files.every((f) => f.on === preset(f, button.dataset.pack)),
     )
   }
+  $('selected').disabled = busy || !chosen.length
   $('browse').disabled = busy
   $('original').textContent = size(total) + ' · ' + fmt(files.length) + ' files'
 
@@ -1152,6 +1154,14 @@ for (const button of document.querySelectorAll('[data-pack]'))
     files.forEach((f) => (f.on = preset(f, button.dataset.pack)))
     render()
   }
+
+$('selected').onclick = () => {
+  active = files.filter((f) => f.on)
+  $('title').textContent = 'Selected at opening'
+  $('search').value = ''
+  filter()
+  $('review').showModal()
+}
 $('browse').onclick = () => {
   active = files
   $('title').textContent = 'All files'

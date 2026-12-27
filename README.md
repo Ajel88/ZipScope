@@ -8,6 +8,8 @@ Say you leave `dist/` out of a ZIP to save space. One of your source files still
 
 [Try ZipScope in your browser](https://ajel88.github.io/ZipScope/). The size ring shows the share of bytes selected. Use Find a file to review individual entries across categories. All unflagged includes dependencies and local history, so review carefully before sharing.
 
+Review selected opens a snapshot of the current file selection. Uncheck anything you want to leave out, close the dialog and reopen it to verify the final list.
+
 ## Try it with the sample project
 
 The demo has a 2.9 MB bundle and a tiny theme script in the same folder. Click **Check local imports**, then **Include referenced build files**. Open **Build output** by clicking its size to see which file made the cut.

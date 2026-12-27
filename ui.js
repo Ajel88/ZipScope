@@ -104,6 +104,7 @@ function render() {
       files.every((f) => f.on === preset(f, button.dataset.pack)),
     )
   }
+  $('selected').disabled = busy || !chosen.length
   $('browse').disabled = busy
   $('original').textContent = size(total) + ' · ' + fmt(files.length) + ' files'
 
@@ -294,6 +295,14 @@ for (const button of document.querySelectorAll('[data-pack]'))
     files.forEach((f) => (f.on = preset(f, button.dataset.pack)))
     render()
   }
+
+$('selected').onclick = () => {
+  active = files.filter((f) => f.on)
+  $('title').textContent = 'Selected at opening'
+  $('search').value = ''
+  filter()
+  $('review').showModal()
+}
 $('browse').onclick = () => {
   active = files
   $('title').textContent = 'All files'
