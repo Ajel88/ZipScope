@@ -41,3 +41,7 @@ node test.js
 Tested with Node 24 and Python 3. The tests use Python's standard ZIP reader to verify the archive independently.
 
 If a check misses an import, please open an issue with a small invented file tree, the import line and the expected result. Leave out client code and credentials.
+
+## Privacy and deployment
+
+Folder contents are read locally. A ZIP may contain sensitive data. Check the selection before you share it. The public app does not need a service API key. Never embed private tokens in the HTML or JavaScript. Use fictional examples for public issues. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) logs visitor IP addresses.

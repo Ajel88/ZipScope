@@ -39,7 +39,7 @@ function demo() {
     'node_modules/example/sample.bin': 7200000,
     'dist/bundle.bin': 2900000,
     '.git/sample.bin': 1700000,
-    '.env': 'API_KEY=example-only',
+    '.env': 'SAMPLE_SETTING=example-only',
     'private.pem': 'Demo placeholder',
   }
   loadFiles(

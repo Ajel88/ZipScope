@@ -1,9 +1,12 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="utf-8" /><meta name="referrer" content="no-referrer" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    content="default-src 'none'; connect-src 'none'; object-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-BUILD_DIGEST'; base-uri 'none'; form-action 'none'"
   />
   <title>ZipScope · Project packer</title>
   <style>
@@ -557,10 +560,29 @@
         transform: none;
       }
     }
+
+    .privacy {
+      font-size: 14px;
+      max-width: 100%;
+      flex-basis: 100%;
+      text-align: left;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      color: inherit;
+    }
+    .privacy summary {
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .privacy a {
+      text-decoration: underline;
+    }
   </style>
   <nav>
     <strong
-      ><svg width="34" height="34" viewBox="0 0 34 34">
+      ><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34">
         <rect width="34" height="34" rx="10" fill="#6146df" />
         <path fill="none" stroke="white" stroke-width="3" d="M8 9h17L9 25h17M10 15h4m6 4h4" />
       </svg>
@@ -693,6 +715,17 @@
     <footer>
       Original files stay untouched. ZIP entries are uncompressed. Limit of 512 MiB and 65,000
       selected files.
+      <details class="privacy">
+        <summary>Privacy and data use</summary>
+        Folder contents are read locally. A ZIP may contain sensitive data. Check the selection
+        before you share it. This app uses no analytics or tracking cookies. Reloading resets the
+        workspace. Clipboard contents and saved downloads may remain. GitHub Pages logs visitor IP
+        addresses for security.
+        <a
+          href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+          >Hosting details</a
+        >. For a private report, avoid posting client data or credentials in public issues.
+      </details>
     </footer>
   </main>
   <dialog id="review">

@@ -65,3 +65,11 @@ test('never suggest restoring flagged files', async () => {
   assert.equal(result.issues.length, 1)
   assert.deepEqual(result.restore, [])
 })
+
+test('standalone content policy permits the bundled script only', () => {
+  const page = require('node:fs').readFileSync('ZipScope.html', 'utf8').replace(/\r\n/g, '\n')
+  const js = page.split('<script>')[1].split('</script>')[0]
+  const digest = require('node:crypto').createHash('sha256').update(js).digest('base64')
+  assert.ok(page.includes("script-src 'sha256-" + digest + "'"))
+  assert.ok(page.includes("connect-src 'none'"))
+})
