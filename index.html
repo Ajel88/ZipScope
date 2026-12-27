@@ -280,6 +280,161 @@
         font-size: 11px;
       }
     }
+    body {
+      background: #f8f6ff;
+      color: #24203c;
+    }
+    nav,
+    main {
+      width: min(1160px, 93%);
+    }
+    nav {
+      padding: 16px 0;
+    }
+    nav a {
+      text-decoration: none;
+      color: #4630aa;
+      font-weight: 600;
+    }
+    header {
+      border-radius: 28px;
+      background: #e7e1ff;
+      position: relative;
+      overflow: hidden;
+      padding: 34px 4%;
+      margin: 24px 0 18px;
+      display: block;
+      isolation: isolate;
+    }
+    header h1 {
+      font-size: clamp(32px, 4.5vw, 58px);
+      letter-spacing: -0.065em;
+      line-height: 1.03;
+    }
+    header p {
+      font-size: 16px;
+      color: #514773;
+      max-width: 54%;
+      margin: 13px 0 20px;
+    }
+    header .parcel {
+      position: absolute;
+      width: 45%;
+      height: 100%;
+      right: 0;
+      top: 0;
+      z-index: -1;
+    }
+    header button {
+      border-radius: 40px;
+      background: #5232d6;
+      box-shadow: 0 5px 0 #361da4;
+    }
+    #walkthrough {
+      background: transparent !important;
+      padding: 4px 10px !important;
+    }
+    aside {
+      background: #24203d;
+      border-radius: 24px;
+    }
+    #total {
+      font-size: 43px;
+    }
+    #export {
+      background: #dbfa86;
+      color: #272a18;
+      border-radius: 30px;
+    }
+    #bar {
+      margin: 18px 0;
+      height: 20px;
+      border-radius: 16px;
+    }
+    #bar button {
+      padding: 0;
+      min-width: 6px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid white;
+    }
+    #ring {
+      width: 96px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: absolute;
+      top: 25px;
+      right: 24px;
+    }
+    #ring b {
+      display: grid;
+      place-items: center;
+      width: 82%;
+      height: 82%;
+      border-radius: 50%;
+      background: #24203d;
+      font-size: 21px;
+      letter-spacing: -1px;
+    }
+    #presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+    }
+    #presets button {
+      background: #f2efff;
+      color: #483298;
+      border-radius: 26px;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+    #presets button[aria-pressed='true'] {
+      background: #5637ce;
+      color: white;
+    }
+    #categories .item label {
+      flex: 1;
+    }
+    #categories .item {
+      padding: 14px 0;
+    }
+    #note {
+      resize: vertical;
+    }
+    @media (max-width: 1050px) {
+      #ring {
+        width: 70px;
+      }
+      #ring b {
+        font-size: 15px;
+      }
+      #total {
+        font-size: 31px;
+      }
+    }
+    @media (max-width: 720px) {
+      header {
+        padding: 24px 18px;
+      }
+      header .parcel {
+        width: 42%;
+        top: auto;
+        bottom: 0;
+        height: 70%;
+      }
+      header p {
+        font-size: 14px;
+      }
+      nav small {
+        display: none;
+      }
+      #walkthrough {
+        font-size: 14px;
+      }
+    }
   </style>
   <nav>
     <strong
@@ -289,11 +444,12 @@
       </svg>
       ZipScope</strong
     ><small>● &nbsp; Local only &nbsp; / &nbsp; No uploads</small>
+    <a href="https://github.com/Ajel88/ZipScope">GitHub ↗</a>
   </nav>
   <main>
     <header>
       <div>
-        <h1>Check your project before you send it.</h1>
+        <h1>Pack a project ZIP.</h1>
         <p>Trim the ZIP and find imports that point to files you left out.</p>
       </div>
       <button id="choose">
@@ -309,6 +465,34 @@
         >Choose folder
       </button>
       <input hidden type="file" id="folder" webkitdirectory multiple />
+      <svg class="parcel" viewBox="0 0 430 260" aria-hidden="true">
+        <ellipse cx="220" cy="233" rx="148" ry="15" fill="#d0c4fe" />
+        <g stroke="#5537b5" stroke-width="2.5" stroke-linejoin="round">
+          <path fill="#8766ec" d="M95 105L211 60 333 101 212 152Z" />
+          <g transform="rotate(-12 172 97)">
+            <rect x="137" y="27" width="84" height="96" rx="8" fill="#ffb668" />
+            <path d="M152 52H198M152 63H181" stroke-width="5" />
+          </g>
+          <g transform="rotate(12 247 82)">
+            <rect x="206" y="33" width="82" height="95" rx="8" fill="#fcfbff" />
+            <path d="M220 55H272M220 67H262M220 79H256" stroke-width="5" />
+          </g>
+          <path fill="#a98aff" d="M95 105L212 148V240L95 194Z" />
+          <path fill="#7154dd" d="M212 148L333 101V194L212 240Z" />
+          <path
+            fill="#d1c3ff"
+            d="M95 105L212 148 172 177 54 133ZM212 148L333 101 375 126 257 176Z"
+          />
+          <path fill="#f5eeff" d="M128 174l51 20v25l-51-20Z" />
+          <path d="M139 186l29 12m-29-5 20 8" />
+          <path
+            fill="#dcff85"
+            d="M337 41l6 19 19 6-19 6-6 20-6-20-19-6 19-6ZM74 32l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"
+          />
+          <circle cx="302" cy="188" r="37" fill="#dafa86" />
+          <path d="M284 188l12 12 23-25" fill="none" stroke-width="7" stroke-linecap="round" />
+        </g>
+      </svg>
     </header>
     <div
       id="walkthrough"
@@ -328,11 +512,17 @@
         <div class="line" style="margin: 25px 0 10px">
           <b>Include in ZIP</b><button class="link" id="reset">Reset selection</button>
         </div>
+        <div id="presets">
+          <button data-pack="source">Source only</button
+          ><button data-pack="build">Source + build</button
+          ><button data-pack="all">All unflagged</button><button id="browse">Find a file</button>
+        </div>
         <div id="categories"></div>
       </section>
       <div>
         <aside>
           <h2>ZIP preview</h2>
+          <div id="ring" title="Share of original file bytes included"><b id="ratio"></b></div>
           <div id="total"></div>
           <div id="saving"></div>
           <hr />
@@ -354,6 +544,7 @@
           <small>Draft based on file names. Stays outside the ZIP.</small>
           <textarea
             id="note"
+            aria-label="Recipient note"
             readonly
             style="
               font:
@@ -638,6 +829,17 @@ function render() {
     chosen = files.filter((f) => f.on),
     bytes = sum(chosen),
     flags = chosen.filter((f) => f.group === 4).length
+  const pct = total ? (bytes / total) * 100 : 0
+  $('ratio').textContent = (pct > 0 && pct < 1 ? '<1' : Math.round(pct)) + '%'
+  $('ring').style.background = 'conic-gradient(#dafa86 ' + pct + '%,#544d7b 0)'
+  for (const button of document.querySelectorAll('[data-pack]')) {
+    button.disabled = busy
+    button.setAttribute(
+      'aria-pressed',
+      files.every((f) => f.on === preset(f, button.dataset.pack)),
+    )
+  }
+  $('browse').disabled = busy
   $('original').textContent = size(total) + ' · ' + fmt(files.length) + ' files'
   $('total').textContent = size(bytes)
   $('saving').textContent =
@@ -653,7 +855,10 @@ function render() {
       n = a.filter((f) => f.on).length,
       b = sum(a)
     if (b) {
-      const segment = document.createElement('span')
+      const segment = document.createElement('button')
+      segment.disabled = busy
+      segment.onclick = () => btn.click()
+      segment.setAttribute('aria-label', 'Inspect ' + title)
       segment.style.background = color
       segment.style.width = (b / total) * 100 + '%'
       segment.title = title + ' · ' + size(b)
@@ -781,6 +986,21 @@ $('export').onclick = async () => {
     busy = false
     lock()
   }
+}
+function preset(f, mode) {
+  return f.group === 0 || (mode === 'build' && f.group === 2) || (mode === 'all' && f.group !== 4)
+}
+for (const button of document.querySelectorAll('[data-pack]'))
+  button.onclick = () => {
+    files.forEach((f) => (f.on = preset(f, button.dataset.pack)))
+    render()
+  }
+$('browse').onclick = () => {
+  active = files
+  $('title').textContent = 'All files'
+  $('search').value = ''
+  filter()
+  $('review').showModal()
 }
 demo()
 $('audit').onclick = async () => {
